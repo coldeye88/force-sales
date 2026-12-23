@@ -1,0 +1,13 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE schema_migrations (
+ version VARCHAR(50) PRIMARY KEY,
+ applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE users (
+ id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+ global_user_id UUID NOT NULL UNIQUE,
+ email VARCHAR(255) NOT NULL,
+ role VARCHAR(30) NOT NULL CHECK (role IN ('TENANT_ADMIN','SALES_REP')),
+ status VARCHAR(30) NOT NULL,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

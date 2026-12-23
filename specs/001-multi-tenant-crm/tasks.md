@@ -37,28 +37,28 @@ Paths follow the proposed structure in `plan.md`: `cmd/`, `internal/`, `migratio
 
 **Purpose**: Core infrastructure that every user story needs. Must finish before any story starts.
 
-- [ ] T008 Create master database migration for `tenants`, `plans`, `subscriptions`, `global_users`, `tenant_memberships`, `provisioning_jobs` in `migrations/master/0001_init.up.sql` (matches `docs/02` 3.2)
-- [ ] T009 Create master database migration rollback in `migrations/master/0001_init.down.sql`
-- [ ] T010 [P] Create master DB repository and sqlc queries in `queries/master.sql`
-- [ ] T011 Implement master DB connection pool in `internal/db/master.go`
-- [ ] T012 [P] Implement Redis client and key builder with tenant namespace in `internal/cache/redis.go`
-- [ ] T013 Implement tenant pool manager (max 5 conns per tenant, idle eviction 15 min, global budget, singleflight) in `internal/tenant/pool_manager.go`
-- [ ] T014 Implement tenant metadata cache in `internal/tenant/metadata_cache.go`
-- [ ] T015 Implement tenant resolution middleware (JWT tenant_id parity with subdomain, ACTIVE status check, reject mismatches) in `internal/tenant/resolver.go`
-- [ ] T016 Implement `TenantContext` injection helpers in `internal/tenant/context.go`
-- [ ] T017 Implement tenant database migration runner with per-tenant schema version tracking in `internal/migrate/tenant.go`
-- [ ] T018 Create tenant database base migration (roles, `schema_migrations` table) in `migrations/tenant/0001_base.up.sql` and `migrations/tenant/0001_base.down.sql`
-- [ ] T019 Implement RBAC policy engine with Super Admin, Tenant Admin, and Sales Rep rules from `docs/02` 5.2 in `internal/auth/rbac.go`
-- [ ] T020 Implement Argon2id password hashing in `internal/auth/password.go`
-- [ ] T021 Implement JWT issue/verify with 15 minute access TTL and 7 day refresh TTL in `internal/auth/jwt.go`
-- [ ] T022 Implement auth middleware (Bearer token validation, identity into context) in `internal/auth/middleware.go`
-- [ ] T023 Implement standard response envelopes and error mapping per `docs/04` 8.1 in `internal/httpx/response.go`
-- [ ] T024 Implement Chi router setup, middleware chain, and health endpoint in `internal/httpx/router.go`
-- [ ] T025 Implement immutable audit log writer in `internal/audit/audit.go`
-- [ ] T026 Create tenant audit table migration in `migrations/tenant/0002_audit.up.sql` and `migrations/tenant/0002_audit.down.sql`
-- [ ] T027 Implement Asynq client and worker server setup with tenant-scoped payloads in `internal/jobs/asynq.go`
-- [ ] T028 Implement API entrypoint in `cmd/api/main.go`
-- [ ] T029 Implement worker entrypoint in `cmd/worker/main.go`
+- [X] T008 Create master database migration for `tenants`, `plans`, `subscriptions`, `global_users`, `tenant_memberships`, `provisioning_jobs` in `migrations/master/0001_init.up.sql` (matches `docs/02` 3.2)
+- [X] T009 Create master database migration rollback in `migrations/master/0001_init.down.sql`
+- [X] T010 [P] Create master DB repository and sqlc queries in `queries/master.sql`
+- [X] T011 Implement master DB connection pool in `internal/db/master.go`
+- [X] T012 [P] Implement Redis client and key builder with tenant namespace in `internal/cache/redis.go`
+- [X] T013 Implement tenant pool manager (max 5 conns per tenant, idle eviction 15 min, global budget, singleflight) in `internal/tenant/pool_manager.go`
+- [X] T014 Implement tenant metadata cache in `internal/tenant/metadata_cache.go`
+- [X] T015 Implement tenant resolution middleware (JWT tenant_id parity with subdomain, ACTIVE status check, reject mismatches) in `internal/tenant/resolver.go`
+- [X] T016 Implement `TenantContext` injection helpers in `internal/tenant/context.go`
+- [X] T017 Implement tenant database migration runner with per-tenant schema version tracking in `internal/migrate/tenant.go`
+- [X] T018 Create tenant database base migration (roles, `schema_migrations` table) in `migrations/tenant/0001_base.up.sql` and `migrations/tenant/0001_base.down.sql`
+- [X] T019 Implement RBAC policy engine with Super Admin, Tenant Admin, and Sales Rep rules from `docs/02` 5.2 in `internal/auth/rbac.go`
+- [X] T020 Implement Argon2id password hashing in `internal/auth/password.go`
+- [X] T021 Implement JWT issue/verify with 15 minute access TTL and 7 day refresh TTL in `internal/auth/jwt.go`
+- [X] T022 Implement auth middleware (Bearer token validation, identity into context) in `internal/auth/middleware.go`
+- [X] T023 Implement standard response envelopes and error mapping per `docs/04` 8.1 in `internal/httpx/response.go`
+- [X] T024 Implement Chi router setup, middleware chain, and health endpoint in `internal/httpx/router.go`
+- [X] T025 Implement immutable audit log writer in `internal/audit/audit.go`
+- [X] T026 Create tenant audit table migration in `migrations/tenant/0002_audit.up.sql` and `migrations/tenant/0002_audit.down.sql`
+- [X] T027 Implement Asynq client and worker server setup with tenant-scoped payloads in `internal/jobs/asynq.go`
+- [X] T028 Implement API entrypoint in `cmd/api/main.go`
+- [X] T029 Implement worker entrypoint in `cmd/worker/main.go`
 
 **Checkpoint**: Foundation ready. User stories may start.
 
