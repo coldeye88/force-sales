@@ -71,7 +71,7 @@ jobs:
         run: |
           scp -o StrictHostKeyChecking=yes \
             compose.yaml \
-            "$VPS_USER@$VPS_HOST:/opt/golang-cicd-hello/compose.yaml"
+            "$VPS_USER@$VPS_HOST:/opt/sales-force/compose.yaml"
 
       - name: Deploy to VPS
         env:
@@ -84,7 +84,7 @@ jobs:
             "IMAGE='$IMAGE' bash -se" <<'EOF'
           set -e
 
-          cd /opt/golang-cicd-hello
+          cd /opt/sales-force
 
           printf 'IMAGE=%s\n' "$IMAGE" > .env
 
