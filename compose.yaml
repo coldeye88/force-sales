@@ -1,0 +1,8 @@
+services:
+  app:
+    image: ${IMAGE}
+    container_name: force-sales
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
