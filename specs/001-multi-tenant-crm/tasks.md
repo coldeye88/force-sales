@@ -23,13 +23,13 @@ Paths follow the proposed structure in `plan.md`: `cmd/`, `internal/`, `migratio
 
 **Purpose**: Project skeleton and tooling
 
-- [ ] T001 Confirm Go version in `go.mod` matches the installed toolchain and set module path in `go.mod`
-- [ ] T002 Create directory layout `cmd/api/`, `cmd/worker/`, `internal/`, `migrations/master/`, `migrations/tenant/`, `queries/`, `api/openapi/`, `tests/` per `plan.md`
-- [ ] T003 [P] Add dependencies Chi, pgx/v5, sqlc config, Asynq, golang-jwt/jwt/v5 in `go.mod`
-- [ ] T004 [P] Create sqlc configuration in `sqlc.yaml` targeting `queries/` and `internal/db/`
-- [ ] T005 [P] Create config loader with environment variables in `internal/config/config.go`
-- [ ] T006 [P] Create structured logger with secret redaction in `internal/logging/logger.go`
-- [ ] T007 [P] Create `.env.example` listing local PostgreSQL and Redis settings in `.env.example`
+- [X] T001 Confirm Go version in `go.mod` matches the installed toolchain and set module path in `go.mod`
+- [X] T002 Create directory layout `cmd/api/`, `cmd/worker/`, `internal/`, `migrations/master/`, `migrations/tenant/`, `queries/`, `api/openapi/`, `tests/` per `plan.md`
+- [X] T003 [P] Add dependencies Chi, pgx/v5, sqlc config, Asynq, golang-jwt/jwt/v5 in `go.mod`
+- [X] T004 [P] Create sqlc configuration in `sqlc.yaml` targeting `queries/` and `internal/db/`
+- [X] T005 [P] Create config loader with environment variables in `internal/config/config.go`
+- [X] T006 [P] Create structured logger with secret redaction in `internal/logging/logger.go`
+- [X] T007 [P] Create `.env.example` listing local PostgreSQL and Redis settings in `.env.example`
 
 ---
 
